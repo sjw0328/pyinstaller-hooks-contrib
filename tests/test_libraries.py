@@ -3825,3 +3825,16 @@ def test_litellm(pyi_builder):
         # Model information comes from the bundled model cost map (a JSON data file).
         assert litellm.get_max_tokens("gpt-4o") > 0
 """)
+
+
+
+@importorskip("pygeoops")
+def test_pygeoops(pyi_builder):
+    pyi_builder.test_source("""
+        import pygeoops
+        import shapely
+
+        # pygeoops reads its version from the `version.txt` data file at import time.
+        assert pygeoops.__version__
+        assert pygeoops.centerline(shapely.box(0, 0, 10, 2)).length > 0
+""")
